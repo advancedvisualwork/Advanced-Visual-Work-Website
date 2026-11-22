@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Geist:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <header class="header">
@@ -49,13 +50,20 @@
     </div>
   </section>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Academia</span><span>Advocacia</span><span>Lanchonete</span><span>Barbearia</span><span>Seu comércio</span>
+      <span>Academia</span><span>Advocacia</span><span>Lanchonete</span><span>Barbearia</span><span>Seu comércio</span>
+    </div>
+  </div>
+
   <section id="about" class="section">
     <div class="wrap about">
       <div class="about__intro">
-        <h2 class="display h2">Quem somos</h2>
-        <p class="lead muted">A Advanced Visual Work faz sites profissionais para comércios e empresas de qualquer segmento. Quando o cliente procura seu negócio na internet, ele encontra um lugar em que pode confiar.</p>
+        <h2 class="display h2" data-reveal>Quem somos</h2>
+        <p class="lead muted" data-reveal style="--rd:.15s">A Advanced Visual Work faz sites profissionais para comércios e empresas de qualquer segmento. Quando o cliente procura seu negócio na internet, ele encontra um lugar em que pode confiar.</p>
       </div>
-      <div class="pillars">
+      <div class="pillars" data-stagger>
         <div class="pillar"><h3 class="display">Tecnologia</h3><p>Sites rápidos, feitos com as ferramentas que as grandes empresas usam, e hospedados por nós.</p></div>
         <div class="pillar"><h3 class="display">Segurança</h3><p>Seu site no ar com certificado, backup e acompanhamento. O cliente vê um endereço confiável.</p></div>
         <div class="pillar"><h3 class="display">Facilidade</h3><p>Você explica o negócio. A gente cuida do resto: design, publicação e manutenção.</p></div>
@@ -66,38 +74,38 @@
   <section id="projects" class="section">
     <div class="wrap">
       <div class="projects__head">
-        <h2 class="display h2">Projects</h2>
-        <p class="muted">Sites demonstrativos por segmento. Abra e navegue como o seu cliente faria.</p>
+        <h2 class="display h2" data-reveal>Projects</h2>
+        <p class="muted" data-reveal style="--rd:.15s">Sites demonstrativos por segmento. Abra e navegue como o seu cliente faria.</p>
       </div>
-      <!-- Troque os href="#" pelas URLs dos sites demonstrativos -->
-      <ul class="grid">
+      <ul class="grid" data-stagger>
         <li class="s7"><a class="card" href="https://advancedvisualworkgym.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir demonstração: Academia">
-          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>Academia</span></div><div class="frame__body"></div></div>
+          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>Academia</span></div><div class="frame__body"><iframe src="https://advancedvisualworkgym.vercel.app/" title="Prévia do site: Academia" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div></div>
           <div class="card__info"><div><p class="muted">Academia</p><p class="display card__t">Academia</p></div><span class="card__go">Abrir demonstração ↗</span></div></a></li>
         <li class="s5"><a class="card" href="https://advancedvisualworkadvocacy.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir demonstração: Escritório de advocacia">
-          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>Advocacia</span></div><div class="frame__body"></div></div>
+          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>Advocacia</span></div><div class="frame__body"><iframe src="https://advancedvisualworkadvocacy.vercel.app/" title="Prévia do site: Advocacia" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div></div>
           <div class="card__info"><div><p class="muted">Advocacia</p><p class="display card__t">Escritório de advocacia</p></div><span class="card__go">Abrir demonstração ↗</span></div></a></li>
-        <li class="s5"><a class="card" href="https://advancedvisualworkburguer.vercel.app" target="_blank" rel="noopener" aria-label="Abrir demonstração: Lanchonete e restaurante">
-          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>Lanchonete</span></div><div class="frame__body"></div></div>
+        <li class="s5"><a class="card" href="https://advancedvisualworkburguer.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir demonstração: Lanchonete e restaurante">
+          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>Lanchonete</span></div><div class="frame__body"><iframe src="https://advancedvisualworkburguer.vercel.app/" title="Prévia do site: Lanchonete" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div></div>
           <div class="card__info"><div><p class="muted">Lanchonete</p><p class="display card__t">Lanchonete e restaurante</p></div><span class="card__go">Abrir demonstração ↗</span></div></a></li>
-        <li class="s7"><a class="card" href="https://advancedvisualworkbarber.vercel.app" target="_blank" rel="noopener" aria-label="Abrir demonstração: Barbearia">
-          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>Barbearia</span></div><div class="frame__body"></div></div>
+        <li class="s7"><a class="card" href="https://advancedvisualworkbarber.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir demonstração: Barbearia">
+          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>Barbearia</span></div><div class="frame__body"><iframe src="https://advancedvisualworkbarber.vercel.app/" title="Prévia do site: Barbearia" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div></div>
           <div class="card__info"><div><p class="muted">Barbearia</p><p class="display card__t">Barbearia</p></div><span class="card__go">Abrir demonstração ↗</span></div></a></li>
       </ul>
     </div>
   </section>
 
   <section id="contact" class="section contact">
+    <div class="blade blade--contact" data-reveal aria-hidden="true"></div>
     <div class="wrap">
-      <p class="status"><span class="dot"></span>Aceitando novos projetos</p>
-      <h2 class="display h2 contact__t">Vamos tirar seu negócio do papel?</h2>
-      <a class="big-mail" href="mailto:advancedvisualwork@gmail.com"><span>advancedvisualwork@gmail.com</span></a>
-      <div class="cta-group contact__cta">
+      <p class="status" data-reveal><span class="dot"></span>Aceitando novos projetos</p>
+      <h2 class="display h2 contact__t" data-reveal>Vamos tirar seu negócio do papel?</h2>
+      <a class="big-mail" data-reveal style="--rd:.15s" href="mailto:advancedvisualwork@gmail.com"><span>advancedvisualwork@gmail.com</span></a>
+      <div class="cta-group contact__cta" data-reveal style="--rd:.25s">
         <a class="btn" data-mail-cta href="#contact">Pedir orçamento por e-mail</a>
         <button type="button" class="link-btn" data-copy aria-live="polite">Copiar e-mail</button>
       </div>
-      <p class="muted contact__alt">Prefere conversar por aqui?</p>
-      <a class="insta" href="https://www.instagram.com/advancedvisualwork/" target="_blank" rel="noopener" aria-label="Instagram da AVW (abre em nova aba)">@advancedvisualwork ↗</a>
+      <p class="muted contact__alt" data-reveal>Prefere conversar por aqui?</p>
+      <a class="insta" data-reveal style="--rd:.08s" href="https://www.instagram.com/advancedvisualwork/" target="_blank" rel="noopener" aria-label="Instagram da AVW (abre em nova aba)">@advancedvisualwork ↗</a>
     </div>
   </section>
 </main>

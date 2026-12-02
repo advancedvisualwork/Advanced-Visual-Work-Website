@@ -47,9 +47,11 @@
     f.style.height = Math.ceil(body.clientHeight / s) + "px";
   }
   bodies.forEach(function (body) {
-    var f = body.querySelector("iframe");
-    if (!f) return;
-    f.addEventListener("load", function () { body.classList.add("loaded"); });
+    var media = body.querySelector("iframe, img");
+    if (!media) return;
+    function markLoaded() { body.classList.add("loaded"); }
+    if (media.tagName === "IMG" && media.complete) markLoaded();
+    else media.addEventListener("load", markLoaded);
     fit(body);
   });
   if ("ResizeObserver" in window) {

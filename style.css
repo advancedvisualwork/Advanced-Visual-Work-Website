@@ -75,7 +75,8 @@ background:linear-gradient(90deg,transparent,#fff,transparent);animation:blade 1
 .projects__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:40px}
 .projects__head p{max-width:20rem}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-.s7{grid-column:span 7}.s5{grid-column:span 5}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s12{grid-column:span 12}
+.s12 .card{aspect-ratio:21/9}
 .card{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;transition:transform .16s var(--ease-out)}
 .card:active{transform:scale(.98)}
 .frame{height:100%;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--surface2);transition:transform .5s var(--ease),border-color .3s ease}
@@ -89,6 +90,10 @@ background:linear-gradient(90deg,transparent,#fff,transparent);animation:blade 1
 .frame__body iframe{position:absolute;top:0;left:0;z-index:1;width:1280px;height:800px;border:0;background:var(--bg);transform-origin:0 0;transform:scale(var(--s,.5));
 pointer-events:none;opacity:0;filter:blur(8px);transition:opacity .6s var(--ease-out),filter .6s var(--ease-out),transform .9s var(--ease)}
 .frame__body.loaded iframe{opacity:1;filter:none}
+/* prévia estática para sites que bloqueiam iframe (X-Frame-Options) */
+.frame__body img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:top;
+opacity:0;filter:blur(8px);transition:opacity .6s var(--ease-out),filter .6s var(--ease-out),transform .9s var(--ease)}
+.frame__body.loaded img{opacity:1;filter:none}
 .frame__body:not(.loaded)::before{content:"";position:absolute;inset:0;background:linear-gradient(108deg,transparent 30%,rgba(255,255,255,.06) 50%,transparent 70%);animation:shimmer 1.4s linear infinite}
 @keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .card__info{z-index:3}
@@ -165,7 +170,7 @@ transition:opacity .7s var(--ease-out),transform .7s var(--ease-out),filter .7s 
  .projects__head{margin-bottom:28px}
  .marquee{padding:14px 0}.marquee span{font-size:1.25rem;padding-right:28px}.marquee span::after{margin-left:28px}
  .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -24px;padding:0 24px 8px}
- .grid li{flex:0 0 85%;scroll-snap-align:start}.card{aspect-ratio:4/3}
+ .grid li{flex:0 0 85%;scroll-snap-align:start}.card,.s12 .card{aspect-ratio:4/3}
  .card__go{opacity:1;transform:none}
  .footer{padding-bottom:112px}
  .mobile-bar{position:fixed;inset:auto 0 0;z-index:40;display:flex;gap:12px;padding:12px;border-top:1px solid var(--line);background:rgba(7,7,7,.95);backdrop-filter:blur(12px)}

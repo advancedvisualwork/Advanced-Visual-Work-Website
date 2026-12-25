@@ -83,6 +83,7 @@ background:linear-gradient(90deg,transparent,#fff,transparent);animation:blade 1
 .card{position:relative;display:block;transition:transform .16s var(--ease-out)}
 .card:active{transform:scale(.98)}
 .frame{aspect-ratio:16/10;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--surface2);transition:border-color .3s ease}
+@media (min-width:768px){.s12{grid-column:span 12}.s12 .frame{aspect-ratio:21/9}}
 .frame__bar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
 .frame__bar i{width:6px;height:6px;border-radius:50%;background:var(--line)}
 .frame__bar span{margin-left:12px}

@@ -14,7 +14,27 @@
 
   // Menu mobile
   var btn = document.getElementById("menuBtn"), menu = document.getElementById("menu");
-  function setMenu(open) { menu.hidden = !open; btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Fechar" : "Menu"; }
+  var mainEl = document.querySelector("main"), footerEl = document.querySelector("footer");
+  var bar = document.querySelector(".mobile-bar");
+  var ctas = document.querySelectorAll(".hero .btn, .contact .btn");
+  var ctaSeen = [], ctaVisible = false;
+
+  // Barra do celular: some enquanto um botão de orçamento (hero ou contato) está na tela
+  // e fica inerte com o menu aberto. Sem JavaScript, a barra continua visível.
+  function syncBar() {
+    bar.classList.toggle("is-hidden", ctaVisible);
+    bar.inert = ctaVisible || !menu.hidden;
+  }
+  function setMenu(open) {
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", open);
+    btn.textContent = open ? "Fechar" : "Menu";
+    mainEl.inert = open;
+    footerEl.inert = open;
+    document.body.style.overflow = open ? "hidden" : "";
+    syncBar();
+    if (open) menu.querySelector("a").focus();
+  }
   btn.addEventListener("click", function () { setMenu(menu.hidden); });
   menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
   document.addEventListener("keydown", function (e) {
@@ -23,6 +43,20 @@
       btn.focus();
     }
   });
+  // Ao passar para tela de desktop com o menu aberto, ele fecha
+  var mqDesktop = window.matchMedia("(min-width:768px)");
+  function closeOnDesktop(e) { if (e.matches && !menu.hidden) setMenu(false); }
+  if (mqDesktop.addEventListener) mqDesktop.addEventListener("change", closeOnDesktop);
+  else mqDesktop.addListener(closeOnDesktop);
+
+  if ("IntersectionObserver" in window) {
+    var barIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { ctaSeen[Array.prototype.indexOf.call(ctas, e.target)] = e.isIntersecting; });
+      ctaVisible = ctaSeen.some(Boolean);
+      syncBar();
+    }, { threshold: 0 });
+    ctas.forEach(function (b) { barIO.observe(b); });
+  }
 
   document.getElementById("year").textContent = new Date().getFullYear();
 

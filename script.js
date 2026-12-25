@@ -33,7 +33,12 @@
   function setMenu(open) { menu.hidden = !open; btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Fechar" : "Menu"; }
   btn.addEventListener("click", function () { setMenu(menu.hidden); });
   menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !menu.hidden) {
+      setMenu(false);
+      btn.focus();
+    }
+  });
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
